@@ -14,7 +14,8 @@ It uses built-in Windows PowerShell 5.1+ and .NET APIs—no third-party packages
 - **Evidence-Based:** Reports only observable technical facts (latency, packet loss, MAC addresses, binary signatures, RDAP/ASN ownership, DNS responses, TLS issuers, persistence entries).
 
 ## Project Structure
-- `Invoke-NetworkSecurityDiagnostic.ps1` — Main entrypoint script
+- `Run-Diagnostic.bat` — Easy double-click Batch launcher (recommended for most users)
+- `Invoke-NetworkSecurityDiagnostic.ps1` — Main PowerShell entrypoint script
 - `modules/Common.ps1` — Shared finding model, privilege detection, and safe wrappers
 - `modules/Check-Connectivity.ps1` — Gateway/internet ping, packet loss, DNS timing, traceroute
 - `modules/Check-LocalNetwork.ps1` — Active adapters, Wi-Fi encryption/signal (`netsh wlan`), ARP table
@@ -24,6 +25,15 @@ It uses built-in Windows PowerShell 5.1+ and .NET APIs—no third-party packages
 - `modules/Report-Generator.ps1` — Generates timestamped `.txt` and `.html` reports
 
 ## How to Run (Step-by-Step)
+
+### Option A: Easy Double-Click (Batch Launcher)
+1. Double-click `Run-Diagnostic.bat` (or right-click it and select **Run as administrator** for full process-path visibility).
+2. Wait 15–30 seconds for all 5 modules to finish.
+3. Press any key when prompted, then open the generated report on your **Desktop**:
+   - `network_security_report_YYYYMMDD_HHMM.html` (recommended for easy reading)
+   - `network_security_report_YYYYMMDD_HHMM.txt`
+
+### Option B: PowerShell CLI
 
 1. Open **PowerShell** (for full process-path visibility, right-click **Start** -> **Terminal (Admin)** or **Windows PowerShell (Admin)**).
 2. Navigate to the project folder:

@@ -161,7 +161,7 @@ function Write-TextReport {
 
 function ConvertTo-HtmlTable {
     param(
-        [Parameter(Mandatory)][array]$Items,
+        [AllowNull()][AllowEmptyCollection()][array]$Items = @(),
         [Parameter(Mandatory)][string[]]$Columns
     )
     if (-not $Items -or $Items.Count -eq 0) {
